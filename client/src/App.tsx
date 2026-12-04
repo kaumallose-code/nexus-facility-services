@@ -22,6 +22,7 @@ import StaffInspectionPage from "./pages/StaffInspectionPage";
 import CleaningSubcontractingPage from "./pages/CleaningSubcontractingPage";
 import CommercialCleaningMelbournePage from "./pages/CommercialCleaningMelbournePage";
 import OfficeCleaningMelbournePage from "./pages/OfficeCleaningMelbournePage";
+import IndustrialCleaningMelbournePage from "./pages/IndustrialCleaningMelbournePage";
 import NotFound from "./pages/NotFound";
 
 function Router() {
@@ -32,6 +33,7 @@ function Router() {
       <Route path="/services" component={ServicesPage} />
       <Route path="/commercial-cleaning-melbourne" component={CommercialCleaningMelbournePage} />
       <Route path="/office-cleaning-melbourne" component={OfficeCleaningMelbournePage} />
+      <Route path="/industrial-cleaning" component={IndustrialCleaningMelbournePage} />
       <Route path="/cleaning-subcontracting" component={CleaningSubcontractingPage} />
       <Route path="/water-damage-restoration" component={WaterDamageRestorationPage} />
       <Route path="/mould-remediation" component={MouldRemediationPage} />

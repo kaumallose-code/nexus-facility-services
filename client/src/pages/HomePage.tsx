@@ -26,6 +26,7 @@ const WINDOW_IMAGE = "/manus-storage/nexus-window-cleaning_2d37ad41.jpg";
 const POST_CONSTRUCTION_IMAGE = "/manus-storage/nexus-post-construction-cleaning-branded_b62bf726.jpg";
 const PRESSURE_WASHING_IMAGE = "/manus-storage/nexus-pressure-washing-branded_caaf0ca2.jpg";
 const CARPET_IMAGE = "/manus-storage/nexus-carpet-upholstery-steam-cleaning_5a39a508.jpg";
+const INDUSTRIAL_IMAGE = "/industrial-warehouse-cleaning-melbourne.webp";
 const PHONE = "0477 376 440";
 const PHONE_HREF = "tel:0477376440";
 const SECONDARY_PHONE = "0404 934 544";
@@ -37,7 +38,7 @@ const SERVICE_CARDS = [
   { title: "Office Cleaning Melbourne", description: "Tailored office cleaning for workstations, meeting rooms, kitchens, washrooms and commercial workplaces.", image: SERVICES_BG, href: "/office-cleaning-melbourne" },
   { title: "Cleaning Subcontracting", description: "Supervised Victoria-wide support for facility managers, contractors, builders and property managers.", image: VAN_IMAGE, href: "/cleaning-subcontracting" },
   { title: "Childcare & Educational Facilities", description: "Practical hygiene-focused cleaning for learning environments and shared facilities.", image: CHILDCARE_IMAGE, href: "/services" },
-  { title: "Warehouse & Industrial Cleaning", description: "Structured support for operational, staff, warehouse and high-traffic areas.", image: VAN_IMAGE, href: "/services" },
+  { title: "Warehouse & Industrial Cleaning", description: "Tailored cleaning for warehouses, factories and distribution facilities, including floors, shared areas and staff amenities.", image: INDUSTRIAL_IMAGE, href: "/industrial-cleaning" },
   { title: "Builders & Post-Construction", description: "Dust, residue and construction clean-up for handovers, renovations and make-goods.", image: POST_CONSTRUCTION_IMAGE, href: "/services" },
   { title: "Water Damage Restoration", description: "Assessment, extraction, drying and moisture-management support for affected properties.", image: WATER_IMAGE, href: "/water-damage-restoration" },
   { title: "Mould Remediation", description: "Careful assessment, containment and cleaning support guided by applicable S520 principles.", image: MOULD_IMAGE, href: "/mould-remediation" },

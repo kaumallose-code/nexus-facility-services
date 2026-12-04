@@ -24,6 +24,7 @@ async function sendEnquiryEmail(data: {
   message?: string;
   suburb?: string;
   propertySize?: string;
+  schedule?: string;
   source: "contact_form" | "quotebot" | "partner_form" | "commercial_form";
 }) {
   const RECIPIENT = "admin.hr@nexusfacility.au";
@@ -57,6 +58,7 @@ async function sendEnquiryEmail(data: {
     ["Cleaning Requirements", data.cleaningRequirements || "—"],
     ["Suburb", data.suburb || "—"],
     ["Property Size", data.propertySize || "—"],
+    ["Preferred Schedule", data.schedule || "—"],
     ["Comments / Message", data.message || "—"],
     ["Source", sourceLabel],
   ];
@@ -278,6 +280,7 @@ export const appRouter = router({
           message: z.string().optional(),
           suburb: z.string().optional(),
           propertySize: z.string().optional(),
+          schedule: z.string().optional(),
           source: z.enum(["contact_form", "quotebot", "partner_form", "commercial_form"]).default("contact_form"),
         })
       )

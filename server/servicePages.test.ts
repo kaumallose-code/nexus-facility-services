@@ -45,4 +45,23 @@ describe("dedicated service pages", () => {
     expect(sitemap).toContain("https://www.nexusfacility.au/commercial-cleaning-melbourne");
     expect(sitemap).toContain("https://www.nexusfacility.au/office-cleaning-melbourne");
   });
+
+  it("implements the Industrial & Warehouse Cleaning Melbourne Page 04 requirements", () => {
+    const page = read("client/src/pages/IndustrialCleaningMelbournePage.tsx");
+    const app = read("client/src/App.tsx");
+    const nav = read("client/src/components/Navigation.tsx");
+    const home = read("client/src/pages/HomePage.tsx");
+    const services = read("client/src/pages/ServicesPage.tsx");
+    const sitemap = read("client/public/sitemap.xml");
+    expect(page).toContain("Industrial &amp; Warehouse Cleaning Melbourne");
+    expect(page).toContain("Frequently Asked Questions");
+    expect(page).toContain("FAQPage");
+    expect(page).toContain('href="/commercial-cleaning-melbourne"');
+    expect(page).toContain('href="/areas"');
+    expect(app).toContain('path="/industrial-cleaning"');
+    expect(nav).toContain('href: "/industrial-cleaning"');
+    expect(home).toContain('href: "/industrial-cleaning"');
+    expect(services).toContain('href: "/industrial-cleaning"');
+    expect(sitemap).toContain("https://www.nexusfacility.au/industrial-cleaning");
+  });
 });

@@ -7,6 +7,8 @@ const SERVICE_LINKS = [
   { label: "All Services", href: "/services" },
   { label: "Commercial Cleaning Melbourne", href: "/commercial-cleaning-melbourne" },
   { label: "Office Cleaning Melbourne", href: "/office-cleaning-melbourne" },
+  { label: "Childcare & Educational Facilities", href: "/services" },
+  { label: "Warehouse & Industrial Cleaning", href: "/industrial-cleaning" },
 ];
 const NAV_LINKS = [
   { label: "Home", href: "/" },

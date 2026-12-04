@@ -18,6 +18,7 @@ const SERVICES = [
   { label: "General Cleaning" },
   { label: "Commercial Cleaning" },
   { label: "Industrial Cleaning" },
+  { label: "Warehouse & Industrial Cleaning", href: "/industrial-cleaning" },
   { label: "End of Lease Cleaning" },
   { label: "Water Damage Restoration", href: "/water-damage-restoration" },
   { label: "Mould Remediation", href: "/mould-remediation" },

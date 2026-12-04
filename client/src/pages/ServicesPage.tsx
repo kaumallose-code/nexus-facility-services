@@ -12,12 +12,13 @@ const WINDOW_IMAGE = "/manus-storage/nexus-window-cleaning_2d37ad41.jpg";
 const POST_CONSTRUCTION_IMAGE = "/manus-storage/nexus-post-construction-cleaning-branded_b62bf726.jpg";
 const PRESSURE_WASHING_IMAGE = "/manus-storage/nexus-pressure-washing-branded_caaf0ca2.jpg";
 const CARPET_IMAGE = "/manus-storage/nexus-carpet-upholstery-steam-cleaning_5a39a508.jpg";
+const INDUSTRIAL_IMAGE = "/industrial-warehouse-cleaning-melbourne.webp";
 
 const SERVICES = [
   { icon: Building2, label: "Commercial Cleaning", desc: "Professional cleaning for offices, retail spaces, medical centres, warehouses and corporate facilities.", image: SERVICES_BG, href: "/commercial-cleaning-melbourne", color: "oklch(0.65 0.20 230)" },
   { icon: Building2, label: "Office Cleaning Melbourne", desc: "Tailored office cleaning for workstations, meeting rooms, kitchens, washrooms and commercial workplaces.", image: SERVICES_BG, href: "/office-cleaning-melbourne", color: "oklch(0.65 0.20 230)" },
   { icon: Sparkles, label: "Childcare & Educational Facilities", desc: "Hygiene-focused cleaning programs for learning environments, shared facilities and high-touch areas.", image: CHILDCARE_IMAGE, href: "/contact", color: "oklch(0.65 0.15 160)" },
-  { icon: Wind, label: "Warehouse & Industrial Cleaning", desc: "Structured cleaning support for operational, staff, warehouse and high-traffic areas.", image: VAN_IMAGE, href: "/contact", color: "oklch(0.65 0.18 50)" },
+  { icon: Wind, label: "Warehouse & Industrial Cleaning", desc: "Tailored cleaning for warehouses, factories and distribution facilities, including floors, shared areas and staff amenities.", image: INDUSTRIAL_IMAGE, href: "/industrial-cleaning", color: "oklch(0.65 0.18 50)" },
   { icon: HardHat, label: "Builders & Post-Construction", desc: "Dust, debris and construction-residue removal for renovations, handovers and make-good projects.", image: POST_CONSTRUCTION_IMAGE, href: "/contact", color: "oklch(0.65 0.20 280)" },
   { icon: Droplets, label: "Water Damage Restoration", desc: "Water damage assessment, extraction, structural drying, moisture monitoring and restoration support.", image: WATER_IMAGE, href: "/water-damage-restoration", color: "oklch(0.65 0.20 220)" },
   { icon: ShieldCheck, label: "Mould Remediation", desc: "Assessment, containment and appropriate cleaning methods guided by applicable ANSI/IICRC S520 principles.", image: MOULD_IMAGE, href: "/mould-remediation", color: "oklch(0.65 0.15 150)" },

@@ -1,13 +1,17 @@
 import { useEffect } from "react";
 
+type StructuredData = Record<string, unknown>;
+
 type PageMetaProps = {
   title: string;
   description: string;
   canonicalPath: string;
   keywords?: string;
+  structuredData?: StructuredData;
 };
 
 const SITE_ORIGIN = "https://www.nexusfacility.au";
+const STRUCTURED_DATA_ID = "route-structured-data";
 
 function upsertMeta(attribute: "name" | "property", key: string, content: string) {
   let element = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`);
@@ -19,7 +23,7 @@ function upsertMeta(attribute: "name" | "property", key: string, content: string
   element.content = content;
 }
 
-export default function PageMeta({ title, description, canonicalPath, keywords }: PageMetaProps) {
+export default function PageMeta({ title, description, canonicalPath, keywords, structuredData }: PageMetaProps) {
   useEffect(() => {
     const canonicalUrl = `${SITE_ORIGIN}${canonicalPath}`;
     document.title = title;
@@ -42,7 +46,21 @@ export default function PageMeta({ title, description, canonicalPath, keywords }
       document.head.appendChild(canonical);
     }
     canonical.href = canonicalUrl;
-  }, [canonicalPath, description, keywords, title]);
+
+    const existingStructuredData = document.head.querySelector<HTMLScriptElement>(`#${STRUCTURED_DATA_ID}`);
+    existingStructuredData?.remove();
+    if (structuredData) {
+      const script = document.createElement("script");
+      script.id = STRUCTURED_DATA_ID;
+      script.type = "application/ld+json";
+      script.textContent = JSON.stringify(structuredData);
+      document.head.appendChild(script);
+    }
+
+    return () => {
+      document.head.querySelector<HTMLScriptElement>(`#${STRUCTURED_DATA_ID}`)?.remove();
+    };
+  }, [canonicalPath, description, keywords, structuredData, title]);
 
   return null;
 }

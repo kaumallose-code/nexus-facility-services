@@ -233,6 +233,9 @@ export default function Page() {
                 <p className="text-sm leading-relaxed max-w-4xl" style={{ color: "oklch(0.78 0.05 230)" }}>
                   {region.description}
                 </p>
+                {region.name === "South-Eastern Melbourne" && <p className="mt-3 text-sm leading-relaxed" style={{ color: "oklch(0.78 0.05 230)" }}>
+                  For warehouses, factories and distribution facilities in Melbourne’s south-east, explore our <Link href="/industrial-cleaning" className="underline" style={{ color: "oklch(0.62 0.22 230)" }}>Industrial &amp; Warehouse Cleaning Melbourne service</Link>.
+                </p>}
               </div>
 
               {/* Suburbs Grid */}

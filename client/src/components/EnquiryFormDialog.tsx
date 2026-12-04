@@ -16,9 +16,13 @@ type FormState = {
   company: string;
   representativeName: string;
   name: string;
+  email: string;
   phone: string;
   cleaningRequirements: string;
   cleaningType: string;
+  suburb: string;
+  propertySize: string;
+  schedule: string;
   message: string;
 };
 
@@ -26,9 +30,13 @@ const EMPTY_FORM: FormState = {
   company: "",
   representativeName: "",
   name: "",
+  email: "",
   phone: "",
   cleaningRequirements: "",
   cleaningType: "",
+  suburb: "",
+  propertySize: "",
+  schedule: "",
   message: "",
 };
 
@@ -89,12 +97,14 @@ export default function EnquiryFormDialog({ mode, triggerLabel }: { mode: FormMo
       await submitEnquiry.mutateAsync({
         name: isPartner ? form.representativeName : form.name,
         phone: form.phone,
-        email: "",
-        company: isPartner ? form.company : undefined,
+        email: isPartner ? "" : form.email,
+        company: form.company || undefined,
         representativeName: isPartner ? form.representativeName : undefined,
         cleaningRequirements: isPartner ? form.cleaningRequirements : undefined,
         cleaningType: isPartner ? undefined : form.cleaningType,
-        message: isPartner ? undefined : form.message,
+        message: isPartner ? undefined : `${form.message}${form.schedule ? `\n\nPreferred schedule: ${form.schedule}` : ""}`,
+        suburb: isPartner ? undefined : form.suburb,
+        propertySize: isPartner ? undefined : form.propertySize,
         source: isPartner ? "partner_form" : "commercial_form",
       });
       setSubmitted(true);
@@ -176,8 +186,17 @@ export default function EnquiryFormDialog({ mode, triggerLabel }: { mode: FormMo
                 <Field label="Name">
                   <input required name="name" value={form.name} onChange={(event) => update("name", event.target.value)} className="w-full px-3 py-2.5 text-sm outline-none" style={inputStyle} />
                 </Field>
+                <Field label="Company">
+                  <input required name="company" value={form.company} onChange={(event) => update("company", event.target.value)} className="w-full px-3 py-2.5 text-sm outline-none" style={inputStyle} />
+                </Field>
+                <Field label="Email">
+                  <input required type="email" name="email" value={form.email} onChange={(event) => update("email", event.target.value)} className="w-full px-3 py-2.5 text-sm outline-none" style={inputStyle} />
+                </Field>
                 <Field label="Phone number">
                   <input required type="tel" name="phone" value={form.phone} onChange={(event) => update("phone", event.target.value)} className="w-full px-3 py-2.5 text-sm outline-none" style={inputStyle} />
+                </Field>
+                <Field label="Facility suburb">
+                  <input required name="suburb" value={form.suburb} onChange={(event) => update("suburb", event.target.value)} className="w-full px-3 py-2.5 text-sm outline-none" style={inputStyle} />
                 </Field>
                 <Field label="Type of cleaning">
                   <select required name="cleaning_type" value={form.cleaningType} onChange={(event) => update("cleaningType", event.target.value)} className="w-full px-3 py-2.5 text-sm outline-none" style={inputStyle}>
@@ -193,6 +212,12 @@ export default function EnquiryFormDialog({ mode, triggerLabel }: { mode: FormMo
                     <option value="Pressure washing">Pressure washing</option>
                     <option value="Other">Other</option>
                   </select>
+                </Field>
+                <Field label="Approximate facility size">
+                  <input required name="property_size" value={form.propertySize} onChange={(event) => update("propertySize", event.target.value)} placeholder="Approximate floor area or size" className="w-full px-3 py-2.5 text-sm outline-none" style={inputStyle} />
+                </Field>
+                <Field label="Preferred schedule">
+                  <input required name="schedule" value={form.schedule} onChange={(event) => update("schedule", event.target.value)} placeholder="Days, frequency or operating hours" className="w-full px-3 py-2.5 text-sm outline-none" style={inputStyle} />
                 </Field>
                 <Field label="Comments">
                   <textarea required name="comments" rows={5} value={form.message} onChange={(event) => update("message", event.target.value)} className="w-full resize-y px-3 py-2.5 text-sm outline-none" style={inputStyle} />

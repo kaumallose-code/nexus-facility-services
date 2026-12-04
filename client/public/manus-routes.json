@@ -1,0 +1,20 @@
+{
+  "routes": [
+    { "path": "/", "title": "Home" },
+    { "path": "/about", "title": "About Us" },
+    { "path": "/services", "title": "Our Services" },
+    { "path": "/commercial-cleaning-melbourne", "title": "Commercial Cleaning Melbourne" },
+    { "path": "/office-cleaning-melbourne", "title": "Office Cleaning Melbourne" },
+    { "path": "/industrial-cleaning", "title": "Industrial & Warehouse Cleaning Melbourne" },
+    { "path": "/cleaning-subcontracting", "title": "Cleaning Subcontracting" },
+    { "path": "/water-damage-restoration", "title": "Water Damage Restoration" },
+    { "path": "/mould-remediation", "title": "Mould Remediation" },
+    { "path": "/staff-inspections", "title": "Staff Inspections" },
+    { "path": "/offers", "title": "Offers" },
+    { "path": "/pricing", "title": "Pricing" },
+    { "path": "/areas", "title": "Service Areas" },
+    { "path": "/blog", "title": "Blog" },
+    { "path": "/contact", "title": "Contact" },
+    { "path": "/reviews", "title": "Reviews" }
+  ]
+}
